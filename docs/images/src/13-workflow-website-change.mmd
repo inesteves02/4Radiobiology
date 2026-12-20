@@ -1,0 +1,13 @@
+flowchart TD
+  W1["Edit files in web/"]:::web
+  W1 --> W2["Check http://localhost/4radbl/<br/>desktop and phone width · F12 console"]:::web
+  W2 --> W3{"Everything<br/>works?"}:::human
+  W3 -->|"no"| W1
+  W3 -->|"yes"| W4["Commit"]:::step
+  W4 --> W5["Download the server's current copies<br/>of the files you will replace"]:::web
+  W5 --> W6["Upload only the changed files by SFTP<br/>never includes/db.php, scripts/, data/ or db/"]:::web
+  W6 --> W7["Reload with Ctrl+F5<br/>run the release checklist"]:::human
+
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef web fill:#f3f4f6,stroke:#4b5563,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a

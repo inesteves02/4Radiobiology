@@ -1,0 +1,64 @@
+flowchart TB
+  subgraph EXT["External services"]
+    direction LR
+    PUBMED["NCBI PubMed<br/>Entrez E-utilities"]:::ext
+    PMC["PubMed Central<br/>and Europe PMC"]:::ext
+    ELS["Elsevier Article<br/>Retrieval API"]:::ext
+    HFH["Hugging Face Hub<br/>model weights"]:::ext
+  end
+
+  subgraph PIPE["4radiobiology-pipeline · Linux with NVIDIA GPU, or SLURM cluster"]
+    direction TB
+    CLS["article_classification<br/>search · score · download"]:::search
+    ART[("articles/<br/>XML and PDF full texts")]:::source
+    PROC["article_data_processing<br/>text · tables · OCR · export"]:::step
+    VLLM["vLLM server on port 8001<br/>Mistral-7B-Instruct-v0.3"]:::llm
+    OUT[("results/<br/>CSV · import-ready .xlsx · evaluations")]:::output
+    CLS --> ART --> PROC
+    PROC <-->|"JSON over HTTP"| VLLM
+    PROC --> OUT
+  end
+
+  CUR(["Curator<br/>reviews and corrects in Excel"]):::human
+
+  subgraph PLAT["4radiobiology-platform · Windows workstation with XAMPP"]
+    direction TB
+    XLSX[("data/DB.xlsx<br/>curated database")]:::output
+    GLO[("data/Glossario_total_bcf.csv<br/>glossary source")]:::output
+    IMP["scripts/<br/>bddDistance.py · import_glossary.py<br/>validate_import.py"]:::step
+    LDB[("Local MariaDB<br/>for testing")]:::db
+    WSRC["web/<br/>PHP · JavaScript · CSS"]:::web
+    XLSX --> IMP
+    GLO --> IMP
+    IMP --> LDB
+  end
+
+  subgraph PROD["Production · FCUL servers"]
+    direction TB
+    PWEB["Live website<br/>copy of web/ on the server"]:::web
+    PDB[("MariaDB<br/>db_4radbl")]:::db
+    PWEB -->|"SQL via PDO"| PDB
+  end
+
+  VIS(["Website visitors"]):::web
+
+  PUBMED --> CLS
+  PMC --> CLS
+  ELS --> CLS
+  HFH -.->|"downloaded once"| VLLM
+  OUT --> CUR
+  CUR -->|"reviewed workbook<br/>replaces DB.xlsx"| XLSX
+  XLSX -.->|"copied back as the<br/>pipeline's base workbook"| PROC
+  IMP -->|"--prod, over the FCUL VPN"| PDB
+  WSRC -->|"SFTP upload"| PWEB
+  VIS -->|"HTTPS"| PWEB
+
+  classDef search fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef source fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef llm fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef web fill:#f3f4f6,stroke:#4b5563,color:#0f172a
+  classDef ext fill:#ffffff,stroke:#475569,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a

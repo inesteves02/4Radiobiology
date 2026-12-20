@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  actor U as Visitor
+  participant B as Browser<br/>design3.php + filter_results.js
+  participant F as includes/filter.php
+  participant T as includes/getTreatmentDetails.php
+  participant M as more_details.php
+  participant D as MariaDB<br/>db_4radbl
+  U->>B: Open Model Comparison or change a filter
+  B->>F: POST the chosen filters as JSON
+  F->>D: SELECT (prepared statement)
+  D-->>F: matching studied models
+  F-->>B: JSON rows
+  B->>B: Draw the table and narrow the filter options
+  U->>B: Select models to compare
+  B->>T: GET ?idStudiedModel=…&idEndpoint=…
+  T->>D: SELECT treatment, dose, patients, follow-up
+  D-->>T: rows
+  T-->>B: JSON details
+  B->>B: Draw dose-response curves (Chart.js)<br/>and the detail tabs
+  U->>B: Click More Details
+  B->>M: GET more_details.php?id=…
+  M->>D: SELECT every linked table
+  M-->>B: Full HTML page for one record
+  U->>B: Export CSV
+  B-->>U: selected_models.csv, built in the browser

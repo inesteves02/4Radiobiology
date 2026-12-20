@@ -1,0 +1,23 @@
+flowchart TD
+  S0["Step 0 · Search PubMed, download new articles<br/>article_classification.py · not fatal if it fails"]:::search
+  S0 --> DISC["List every PMID_n.xml and *.pdf in articles/<br/>an XML wins over a PDF of the same paper"]:::source
+  DISC --> T1
+  subgraph LOOP["Repeated for every article"]
+    direction TB
+    T1["Step 1 · Build the article text<br/>prose + tables + figure OCR"]:::source
+    T2["Step 2 · Three extraction passes<br/>on the vLLM server"]:::llm
+    T3["Step 3 · Flatten to CSV rows<br/>bibliography resolved from the PMID"]:::step
+    T1 --> T2
+    T2 -->|"too long or bad JSON:<br/>retry with ½, then ¼ of --max-chars"| T1
+    T2 --> T3
+  end
+  T3 --> CSV[("results/results_#lt;time#gt;.csv<br/>this run's rows only")]:::output
+  CSV --> XL[("results/results_#lt;time#gt;_db_format.xlsx<br/>base DB.xlsx rows + this run's new rows")]:::output
+  CSV --> EV["Two evaluations<br/>reference-based + reference-free"]:::step
+  EV --> EVR[("results/evaluation/<br/>two .xlsx reports")]:::output
+
+  classDef search fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef source fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef llm fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a

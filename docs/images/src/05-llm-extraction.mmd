@@ -1,0 +1,21 @@
+flowchart TD
+  IN["Article text and tables<br/>trimmed to --max-chars"]:::source
+  IN --> P1["Pass 1 · paper metadata<br/>and patient cohorts"]:::llm
+  P1 -->|"cohort summary"| P2["Pass 2 · one row per<br/>model result in the paper"]:::llm
+  IN --> P2
+  P2 --> N1["Clean-up<br/>normalise model and structure names<br/>move organ names out of Endpoint<br/>move the grade into its own column"]:::step
+  IN -->|"tables only"| P3["Pass 3 · recover parameters<br/>from the result tables"]:::llm
+  N1 -->|"names already used"| P3
+  N1 --> M["Merge Pass 3 rows into<br/>Pass 2 rows without duplicates"]:::step
+  P3 --> M
+  M --> W{"Known model<br/>name?"}:::step
+  W -->|"no"| X1["Dropped<br/>names listed in the log"]:::drop
+  W -->|"yes"| PR{"Has a numeric<br/>parameter?"}:::step
+  PR -->|"no"| X2["Dropped"]:::drop
+  PR -->|"yes"| OUT[("Rows handed back to<br/>main_pipeline.py")]:::output
+
+  classDef source fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef llm fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a
+  classDef drop fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:4 3

@@ -1,0 +1,61 @@
+erDiagram
+  ref_model ||--o{ studiedmodel : "model type"
+  ref_endpoint ||--o{ studiedmodel : "endpoint"
+  structure ||--o{ studiedmodel : "organ or target"
+  reference_pub ||--o{ studiedmodel : "source paper"
+  ref_structure ||--o{ structure : "name"
+  studiedmodel ||--o| treatmentplan : "treated with"
+  studiedmodel {
+    int idStudiedModel PK
+    int idRefModel FK
+    int idEndpoint FK
+    int idStructure FK
+    int idReference FK
+    float parameter1Value "up to parameter5Value, with 95 and 68 percent CIs"
+    text doseAxis
+    float vEff
+  }
+  ref_model {
+    int idRefModel PK
+    varchar nameModel
+    varchar parameter1Name "up to parameter5Name"
+  }
+  ref_endpoint {
+    int idEndpoint PK
+    varchar nameEndpoint
+    text severity
+  }
+  structure {
+    int idStructure PK
+    int idRefStructure FK
+    enum type "OAR or Target"
+  }
+  ref_structure {
+    int idRefStructure PK
+    varchar nameStructure
+  }
+  reference_pub {
+    int idReference PK
+    text nameAuthor
+    text title
+    year year
+    text doi
+  }
+  treatmentplan {
+    int idTreatmentPlan PK
+    int idStudiedModel "added by the importer"
+    int idPatientGroup FK "patientgroup"
+    int idTumor FK "tumor, then ref_tumor"
+    int idPrescription FK "prescription"
+    int idDoseDistribution FK "dosedistribution"
+    int idFollowUp FK "followup"
+    int idInstitutionInformation FK "institutioninformation"
+    int idRefModality FK "ref_modality"
+  }
+  glossary {
+    int idGlossary PK
+    varchar term
+    text definition
+    text readMore
+    tinyint visible "1 shown, 0 hidden"
+  }

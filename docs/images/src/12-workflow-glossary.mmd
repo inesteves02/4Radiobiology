@@ -1,0 +1,11 @@
+flowchart TD
+  G1["Edit data/Glossario_total_bcf.csv in Excel<br/>save as CSV UTF-8 (Comma delimited)"]:::human
+  G1 --> G2["python scripts/import_glossary.py --local<br/>then check glossary.php: letter sections,<br/>symbols, Read more, visibility"]:::db
+  G2 --> G3{"All<br/>correct?"}:::human
+  G3 -->|"no"| G1
+  G3 -->|"yes"| G4["VPN on, then<br/>python scripts/import_glossary.py --prod<br/>type prod to confirm"]:::db
+  G4 --> G5["Commit the CSV<br/>and db/glossary.sql"]:::step
+
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a

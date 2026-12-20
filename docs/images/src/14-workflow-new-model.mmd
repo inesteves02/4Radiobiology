@@ -1,0 +1,26 @@
+flowchart LR
+  N0(["New model type<br/>for example Weibull"]):::human
+  subgraph PLAT["4radiobiology-platform · required"]
+    direction TB
+    N1["scripts/bddDistance.py<br/>add it to MODEL_DEFS"]:::db
+    N2["web/includes/model_descriptions.php<br/>text, equations, references"]:::web
+    N3["web/assets/js/filter_results.js<br/>add a case to the curve switch"]:::web
+  end
+  subgraph PIPE["4radiobiology-pipeline · optional"]
+    direction TB
+    N4["data_extraction.py<br/>MODEL_NAME_MAP and _VALID_MODELS"]:::llm
+  end
+  N0 --> N1
+  N0 --> N2
+  N0 --> N3
+  N0 -.->|"only if the pipeline<br/>should extract it"| N4
+  N1 --> N5["Re-import locally<br/>check the plot and the model page"]:::db
+  N2 --> N5
+  N3 --> N5
+  N5 --> N6["Publish the data<br/>and the changed files"]:::step
+
+  classDef llm fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef web fill:#f3f4f6,stroke:#4b5563,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a

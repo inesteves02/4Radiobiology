@@ -1,0 +1,22 @@
+flowchart TD
+  P0{"Tested locally<br/>and approved?"}:::human
+  P0 -->|"no"| STOP["Do not release"]:::drop
+  P0 -->|"yes"| P1{"What changed?"}:::step
+  P1 -->|"data"| D1["Connect to the FCUL VPN"]:::db
+  D1 --> D2["mysqldump production<br/>to a dated .sql backup"]:::db
+  D2 --> D3["bddDistance.py --prod<br/>or import_glossary.py --prod"]:::db
+  D3 --> D4["validate_import.py --prod"]:::db
+  P1 -->|"website files"| F1["Download the server's copies<br/>of the files to replace"]:::web
+  F1 --> F2["Upload the changed files<br/>by SFTP"]:::web
+  D4 --> C{"Checklist passes<br/>on the live site?"}:::human
+  F2 --> C
+  C -->|"yes"| OK["Commit, with a message<br/>saying what was released"]:::step
+  C -->|"no"| RB{"Roll back<br/>what?"}:::human
+  RB -->|"data"| RB1["Restore the .sql backup, or<br/>re-import DB_before_#lt;date#gt;.xlsx"]:::db
+  RB -->|"files"| RB2["Re-upload the copies<br/>you downloaded"]:::web
+
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef web fill:#f3f4f6,stroke:#4b5563,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a
+  classDef drop fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:4 3

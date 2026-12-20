@@ -1,0 +1,26 @@
+flowchart TD
+  Q["Run the PubMed query<br/>YEAR_FROM to YEAR_TO, English only"]:::search
+  EXC[/"exclude_dois.txt"/]:::source
+  INC[/"include_dois.txt"/]:::source
+  Q --> SEEN{"Seen in an<br/>earlier run?"}:::search
+  EXC -->|"always skipped"| SKIP["Skipped"]:::drop
+  SEEN -->|"yes: seen_pmids.txt<br/>or the register"| SKIP
+  SEEN -->|"no"| META["Fetch title, abstract,<br/>MeSH terms, keywords"]:::search
+  INC -->|"forced in, whatever the score,<br/>year or history"| META
+  META --> SC["Score title + abstract<br/>with SCORING_PATTERNS"]:::search
+  SC --> TH{"Score ≥ 10<br/>or forced?"}:::search
+  TH -->|"no"| LOW["Dropped<br/>PMID remembered as seen"]:::drop
+  TH -->|"yes"| REG[("article_classification.csv<br/>register of accepted articles")]:::output
+  REG --> FT1{"In PubMed<br/>Central?"}:::source
+  FT1 -->|"yes"| X1["JATS XML via Entrez, else Europe PMC<br/>+ figure images from PMC"]:::source
+  FT1 -->|"no"| FT2{"Elsevier DOI<br/>+ API key?"}:::source
+  FT2 -->|"yes"| X2["Elsevier API XML<br/>converted to JATS"]:::source
+  FT2 -->|"no, or metadata only"| NONE["fulltext_source = none<br/>retried on every run"]:::drop
+  X1 --> ART[("articles/PMID_n.xml<br/>+ PMID_n_img/")]:::output
+  X2 --> ART
+  NONE -.->|"you download the PDF,<br/>then adopt_pdfs.py --apply"| PDF[("articles/PMID_n.pdf")]:::output
+
+  classDef search fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef source fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef drop fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:4 3

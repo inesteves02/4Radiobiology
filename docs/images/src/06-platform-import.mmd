@@ -1,0 +1,22 @@
+flowchart TD
+  A["python scripts/bddDistance.py<br/>--local (default) or --prod"]:::step
+  A --> B{"Run with --prod?"}:::step
+  B -->|"yes"| C{"You type<br/>prod?"}:::human
+  C -->|"no"| STOP["Cancelled<br/>nothing changed"]:::drop
+  C -->|"yes"| D
+  B -->|"no"| D["Add treatmentplan.idStudiedModel<br/>if the column is missing"]:::db
+  D --> E["Read the first sheet of data/DB.xlsx<br/>by column position, skipping row 1"]:::output
+  E --> F["Tidy spaces in every text cell<br/>drop rows with no Structure in column B"]:::step
+  F --> G["Begin ONE transaction<br/>DELETE FROM 21 tables"]:::db
+  G --> H["Insert the filter lists<br/>endpoints · structures · tumours · models"]:::db
+  H --> I["Insert the records of every row<br/>studied model · reference · structure<br/>tumour · institution · dose · patients<br/>prescription · follow-up · treatment plan"]:::db
+  I --> J{"Any error?"}:::step
+  J -->|"yes"| RB["Roll back<br/>database unchanged"]:::drop
+  J -->|"no"| OK["Commit<br/>prints Import committed."]:::output
+  OK --> V["Run validate_import.py<br/>read-only checks"]:::step
+
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a
+  classDef drop fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:4 3

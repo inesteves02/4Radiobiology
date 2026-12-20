@@ -1,0 +1,14 @@
+flowchart TD
+  B1[("Copy data/DB.xlsx to<br/>data/DB_before_#lt;YYYY-MM-DD#gt;.xlsx")]:::output
+  B1 --> B2["Edit cells, or add rows at the end<br/>of the DataToBeImported sheet"]:::human
+  B2 --> B3["python scripts/bddDistance.py --local<br/>python scripts/validate_import.py --local<br/>then check the local site"]:::db
+  B3 --> B4{"All<br/>correct?"}:::human
+  B4 -->|"no"| B2
+  B4 -->|"yes"| B5["Publish to production<br/>see Figure 15"]:::db
+  B5 --> B6["Commit DB.xlsx<br/>and the dated copy"]:::step
+  B6 --> B7["Copy DB.xlsx into the pipeline<br/>as its base workbook"]:::output
+
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a

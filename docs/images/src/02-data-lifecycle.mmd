@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph S1["1 · Pipeline (automatic)"]
+    direction TB
+    A["Search PubMed and<br/>score the abstracts"]:::search --> B["Download<br/>the full text"]:::source
+    B --> C["Extract model parameters<br/>with the language model"]:::llm
+    C --> D[("Import-ready workbook<br/>old rows + new rows + Issues")]:::output
+  end
+  subgraph S2["2 · Curator (manual)"]
+    direction TB
+    E{"Check every<br/>new row"}:::human
+    R["Rejected rows<br/>deleted"]:::drop
+    E -->|"reject"| R
+  end
+  subgraph S3["3 · Platform (manual)"]
+    direction TB
+    F[("Reviewed workbook<br/>becomes data/DB.xlsx")]:::output --> G["Import and validate<br/>on the local database"]:::db
+    G --> H["Back up production,<br/>import, validate"]:::db
+    H --> I["Live on<br/>the website"]:::web
+  end
+  D --> E
+  E -->|"accept or correct"| F
+  F -.->|"copied back as the pipeline's<br/>base workbook for the next run"| D
+
+  classDef search fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef source fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef llm fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef db fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef web fill:#f3f4f6,stroke:#4b5563,color:#0f172a
+  classDef drop fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:4 3

@@ -1,0 +1,23 @@
+flowchart TD
+  O[("Open results_#lt;time#gt;_db_format.xlsx<br/>save a copy as DB_reviewed_#lt;date#gt;.xlsx")]:::output
+  O --> R1["Read the README sheet<br/>which rows are old and which are new"]:::step
+  R1 --> R2["Work through the Issues sheet"]:::human
+  R2 --> Q1{"Severity of<br/>each line?"}:::human
+  Q1 -->|"error"| FIX["Fix the cell<br/>or delete the row"]:::human
+  Q1 -->|"warning"| CHK["Check the value<br/>against the paper"]:::human
+  Q1 -->|"fixed or skipped"| OKAY["No action<br/>glance at the change"]:::drop
+  FIX --> R3
+  CHK --> R3
+  OKAY --> R3
+  R3["Check every new row against its paper<br/>Provenance sheet + converted_text"]:::human
+  R3 --> R4["Use existing spellings<br/>Structure B · Endpoint C · Model BS"]:::human
+  R4 --> R5["Fill TYPE (column O) and PAPER nb (EP)<br/>copy the QC formulas EW to FE down"]:::human
+  R5 --> R6{"Layout<br/>intact?"}:::human
+  R6 -->|"no"| RS["Restore the layout<br/>DataToBeImported first · no blank rows<br/>no inserted, deleted or moved columns"]:::human
+  RS --> R6
+  R6 -->|"yes"| DONE[("Reviewed workbook<br/>ready for the platform")]:::output
+
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef human fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef step fill:#ffffff,stroke:#334155,color:#0f172a
+  classDef drop fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:4 3
