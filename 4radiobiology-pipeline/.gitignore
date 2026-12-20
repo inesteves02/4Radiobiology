@@ -1,0 +1,27 @@
+# Python bytecode caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local secrets and editor/assistant settings
+.env
+.claude/
+
+# Full texts of articles (XML, PDF, figures) are copyrighted: never commit them.
+# The empty folder is kept by .gitkeep. Copy articles between machines with scp/rsync.
+articles/*
+!articles/.gitkeep
+
+# Run outputs. results/converted_text/ holds the full text of each article, so the
+# whole folder stays out of the repository. Copy outputs with scp/rsync.
+results/
+
+# SLURM + vLLM run logs. The folder is kept because sbatch writes into it.
+logs/*
+!logs/.gitkeep
+
+# Word exports and Office lock files
+*.docx
+~$*

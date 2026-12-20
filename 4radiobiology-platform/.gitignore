@@ -1,0 +1,16 @@
+# Word exports of the guides are shared directly, not kept in the repository.
+*.docx
+
+# Office lock files (created while a file is open in Word/Excel)
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local secrets
+.env
+
+# Production database backups belong outside the repository
+db_4radbl_*.sql

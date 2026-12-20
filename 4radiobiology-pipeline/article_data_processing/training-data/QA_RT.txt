@@ -1,0 +1,111 @@
+Variables
+D50 - The radiation dose (in Gy) at which 50% of the population experiences a defined biological response
+What is the D50 value?
+Which dose corresponds to 50% response probability?
+What is the reported D50 for this model?
+What is the D50 value for the seriality model?
+ 
+S - a parameter indicating the steepness of the dose-response curve; reflects inter-patient variability
+What is the value of s?
+What is the value for the volume effect reported?
+What is the reported s in the seriality  model?
+What is the seriality value?
+ 
+gamma (γ) -  Describes the slope of the dose-response curve around D50
+What is the gamma value?
+What gamma is reported for this endpoint?
+ 
+Model - The mathematical or statistical model used to estimate response probabilities (e.g., LKB, logistic regression).
+What statistical model was used?
+What model was applied?
+What modeling approach was used?
+Which dose-response model was used in this study?
+Was the seriality model used in this study?
+Which radiobiological model was used in this study?
+ 
+Date TT (Treatment Date) - The start or duration of radiotherapy treatment.
+What was the period in which the radiotherapy treatment was delivered?
+When did the RT treatment occur?
+What date marks the beginning of treatment?
+ 
+Institution - The hospital or research center where treatment was performed.
+What institution conducted the treatment?
+Where was the radiation therapy or radiotherapy or irradiation performed?
+What is the name of the treating center?
+What is the name of the radiation therapy or radiotherapy center
+ 
+Treatment unit - The linear accelerator (LINAC) used for delivering radiotherapy.
+What treatment unit was used?
+Was a linear accelerator used?
+Was a tomotherapy used?
+Which LINAC or linear accelerator delivered the radiation?
+What is the name of the linear accelerator?
+What is the name of the model and manufacter of the linear accelerator?
+ 
+Energy (MV or MeV)- The energy of the radiation beam—MV for photons, MeV for electrons.
+What energy was used?
+Was the irradiation performed using photon or electron beams?
+What beam energy is reported?
+What beam modality was used? 
+(deve responder electron or photons)
+For treatment, a photon beam of 6, 10, 15 or 18 MV was used?
+For treatment, a electron beam of 6, 9, 12, 15 or 18 MeV was used?
+For treatment a combination of photon and electron beams were used?
+What MV or MeV value was applied?
+ 
+RT technique - The radiotherapy delivery method, that could be SBRT, IMRT, 3D-CRT, 3DCRT, WBRT, IMRT,  3DCRT,  VMAT — (quando estão duas técnicas é pq nesse artigo houve um conjunto de doentes que foi irradiado com uma e outros com outra)
+What RT technique was used?
+Which RT technique is reported?
+What is the name of the radiotherapy technique?
+RT was delivered using 3D conformal radiation therapy?
+RT was delivered using IMRT?
+Repetir para todas as possíveis
+ 
+Structure - The anatomical region or organ at risk (OAR) involved in treatment or modeling.
+What structure is analyzed?
+Which organ or volume is modeled?
+What is the name of the OAR?
+The complication studied results from the irradiation of which oar?
+ 
+Endpoint - The clinical or biological outcome being evaluated (e.g., toxicity, tumor control).
+What was the primary endpoint?
+What endpoint was measured?
+What was the outcome measure?
+What is the name of the clinical endpoint?
+Which symptons were evaluated?
+ 
+ 
+Grade-  Severity level of toxicity or adverse effect, often based on CTCAE or RTOG scales.
+Was the endpoint classified using a severity from 0 to 5?
+What was the toxicity grade?
+Was toxicity Grade 1?
+Was toxicity Grade 2?
+was toxicity Grade 2 or higher?
+….
+What grade of toxicity occurred?
+What was the severity grade?
+What was the severity of the complication?
+What grade is reported?
+What toxicity level is mentioned?
+How was the endpoint evaluated?
+ 
+Guidelines  - Standardized criteria used to classify toxicity or clinical outcomes, could be RTOG/CTCAE
+Which guideline is referenced?
+What guideline is used?
+Which classification system is applied?
+What is the name of the grading guideline?
+ 
+Number of patients - Total number of patients included in the study.
+How many patients were included?
+What is the number of patients?
+How many patients participated?
+ 
+Tumor site - The anatomical location of the tumor being treated.
+What is the tumor site?
+Where was the tumor located?
+What was the primary tumor location?
+Which anatomical region was treated?
+What location is reported for the tumor?
+Which pathology was treated with RT?
+
+

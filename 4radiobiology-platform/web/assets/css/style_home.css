@@ -1,0 +1,129 @@
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .logos-container {
+    display: flex;
+    justify-content: center; 
+    width: 100%; 
+    gap: 100px; 
+    align-items: center;
+  }
+  
+  .section-logo-right  {
+    height: 80px;
+    width: auto;
+    max-width: 150px;
+  }  
+
+  .section-logo-many-right {
+    flex: 1;
+    height: 80px;
+    object-fit: contain;
+    max-width: none; 
+  }  
+
+.info-section {
+    position: relative;
+    padding: 2rem 2rem 2rem 2.5rem;
+    /* same gap and elevation as the .content-panel / .model-desc-card boxes in
+       assets/css/style.css, so the home page cards match the rest of the site */
+    margin-bottom: 24px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    border-radius: 6px;
+    transition: transform 0.2s ease;
+    background: linear-gradient(135deg, #f8fbff, #ffffff);
+
+  }
+
+  .info-section h2 {
+    /* no font-family here: these headings inherit Arial from <body>, like the titles
+       of every other page. They used to be set in Georgia, which made the home page
+       the only one with serif headings. */
+    color: #212b32;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-weight: 600; 
+    font-size: 2rem; 
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+  }
+
+  .info-section p {
+    /* same as the .page-intro paragraphs of models_available.php in
+       assets/css/style.css, so body text reads at one size across the site */
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #444;        
+    margin: 0 auto;     
+  }
+  
+  strong { 
+    color: #2980b9;
+  }
+
+  .info-section p {
+    margin-bottom: 1.5rem;
+  }
+    .with-logo .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    }
+
+    .section-logo-right {
+        height: 80px;  
+        width: auto;
+        max-width: 150px; 
+      }
+      
+
+  
+  .info-section::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 6px;
+    height: calc(100% - 2rem);
+    background-color: #212b32;
+    border-radius: 3px;
+    transition: height 0.3s ease;
+  }
+  
+  /* .info-section:hover {
+    transform: translateY(-3px);
+  } */
+  
+  .info-section:hover::before {
+    height: calc(100% - 1.5rem); 
+  }
+  
+  .content-container a {
+    color: #2980b9;           
+    text-decoration: underline; 
+    text-decoration-color: #2980b9; 
+  }
+  
+  .content-container a:visited {
+    color: #2980b9;             
+    text-decoration-color: #2980b9; 
+  }
+  
+  .name {
+  display: inline-block;
+  margin-right: 10px;
+    }
+
+.name:not(:last-child)::after {
+  content: " • ";
+  color: #2980b9; /* couleur bleu sympa */
+  font-weight: normal; /* optionnel */
+}

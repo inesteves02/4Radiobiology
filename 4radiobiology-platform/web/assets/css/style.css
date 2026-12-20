@@ -1,0 +1,1160 @@
+/* header */
+/* Dropdown Button */
+
+/* Keep visited links the same blue as unvisited (don't turn purple) */
+a:visited {
+    color: #2980b9;
+}
+
+header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 90px; /* ou la hauteur de ta navbar */
+    background-color: #212b32;
+    z-index: 1000;
+  } 
+
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 90px; /* même hauteur que header */
+  padding: 0 16px;
+  gap: 20px;
+}
+
+.section-logo-navbar {
+    height: 90px;        
+    margin-right: 20px;  
+    object-fit: contain; 
+    cursor: pointer;     
+    align-self: right;  /* aligne verticalement dans la navbar */
+    user-select: none;   
+  }
+
+  .site-title {
+    margin-left: auto; 
+    color: #c8dbe8;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none ;
+    transition: color 0.3s; 
+  }
+
+  .site-title:hover {
+    color: #a0b3c0;
+  }
+  
+main {
+    padding-top: 60px; /* même hauteur que header/navbar */
+}
+  
+  .navbar a:not(.site-title){
+    font-size: 20px;
+    color: white;
+    text-align: center;
+    padding: 18px 20px;
+    text-decoration: none;
+    min-width: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+  }
+
+
+
+  .dropdown {
+    /* float: left; */
+    overflow: hidden;
+  }
+  
+  .dropdown .dropbtn {
+    font-size: 16px;  
+    border: none;
+    outline: none;
+    color: white;
+    padding: 14px 20px;
+    background-color: inherit;
+    font-family: inherit;
+    margin: 0;
+  }
+
+  .dropbtn {
+    display: flex;
+    align-items: center; /* Alignement vertical centré */
+    gap: 5px; /* Espace entre "Menu" et l'icône */
+  }
+  
+  .navbar a:hover:not(.site-title), .dropdown:hover .dropbtn:not(.site-title) {
+    background-color: #2980b9;
+  }
+
+  /* current page : the entry for the page you are on stays blue, with an underline so the
+     cue is not colour alone. inset box-shadow rather than border-bottom, so nothing shifts.
+     the class is written by navActive() in includes/nav_active.php. */
+  .navbar a.active:not(.site-title) {
+    color: #5dade2;
+    font-weight: bold;
+    box-shadow: inset 0 -3px 0 #5dade2;
+  }
+
+  .navbar a.active:hover:not(.site-title) {
+    color: white;
+  }
+
+  /* logo link: no big blue box; instead a thin blue frame hugging the logo.
+     outline doesn't take layout space, so the logo never moves. */
+  .navbar a:has(.section-logo-navbar):hover {
+    background-color: transparent;
+  }
+  .navbar a:hover .section-logo-navbar {
+    outline: 2px solid #2980b9;
+    outline-offset: 1px;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #2980b9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  
+  .dropdown-content a {
+    float: none;
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #0056b3;
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+
+/* search bar */ 
+
+.search-container {
+    position: relative;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px; /* espace entre input et bouton */
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.search-box {
+    flex: 1; /* prend tout l'espace dispo */
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #212b32;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.search-button {
+    padding: 10px 16px;
+    font-size: 16px;
+    background-color: #212b32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #374955;
+}
+
+.search-results {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.search-results th,
+.search-results td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    width: auto;
+}
+
+.search-results th {
+    background-color: #f4f4f4;
+}
+
+.search-results tr:hover {
+    background-color: #f1f1f1;
+}
+
+.results-dropdown {
+    position: absolute;
+    top: 100%; /* juste sous la search-bar */
+    left: 0;
+    right: 0;
+    max-height: 250px; /* limite la hauteur */
+    overflow-y: auto; /* scroll si trop grand */
+    background-color: white;
+    border: 1.5px solid #212b32;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(33, 43, 50, 0.2);
+    z-index: 9999;
+    display: none; /* caché par défaut */
+    font-size: 16px;
+    color: #212b32;
+}
+
+.results-dropdown div {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    user-select: none;
+}
+
+.results-dropdown div:hover {
+    background-color: #2980b9;
+    color: white;
+}
+
+/* no results */
+.results-dropdown div:empty {
+    cursor: default;
+    color: #888;
+    font-style: italic;
+    background-color: #f9f9f9;
+}
+  
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    /* The footer is position:fixed, so it no longer needs the min-height:100vh
+       "sticky footer" mechanism — that only fought the padding-bottom reserved
+       for the fixed footer and left dead space below it. The body background
+       still covers the whole viewport (background propagates to the canvas). */
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    color: #333;
+}
+h1 {
+    color: #2c3e50;
+}
+
+main {
+    flex: 1; /* cet élément va prendre tout l'espace disponible */
+    margin: 2rem;
+  }
+
+/*list */
+
+/* .model-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+} */
+
+
+/* .toggle-button {
+    background-color: #212b32;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-button:hover {
+    background-color: #212b32;  
+} */
+
+.model-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* negative margin cancels the padding, so the hover background extends a little
+       past the row while the model name stays flush with the panel's other text */
+    padding: 6px 8px;
+    margin: 0 -8px;
+    cursor: pointer;
+    color: white;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.model-header:hover {
+    background-color: #e5f1ff;
+}
+
+.toggle-icon {
+    background-color: #212b32;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-icon:hover {
+    background-color: #212b32;
+}
+
+/* the list itself is flat: the white box around it is the .content-panel of
+   models_available.php, so a background/shadow here would stack a second card */
+ul.models-list {
+    list-style: none;
+    padding: 0;
+    max-width: 100%;
+}
+ul.models-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+}
+ul.models-list li:last-child {
+    border-bottom: none;
+}
+ul.models-list li strong {
+    color: #2980b9;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 0;
+}
+
+/* the block revealed by the "More" toggle of models_available.php. The font-size
+   lives here rather than on ul.param-list so it covers only what the toggle shows :
+   the model names in the collapsed list keep their own size. */
+.model-details {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* for the paramaters*/
+ul.param-list {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+ul.param-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+    color: #555;
+    word-wrap: break-word;
+}
+
+/* the references of a model, one per line under the "References :" label. Needs a
+   higher specificity than "ul.param-list li" above, otherwise each reference would
+   pick up the dashed rule that separates the Parameters / Description / References
+   rows from each other. */
+ul.param-list .model-refs {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+ul.param-list .model-refs li {
+    padding: 3px 0;
+    border-bottom: none;
+}
+
+ul.param-list li:last-child {
+    border-bottom: none;
+}
+
+/* "Parameters :" / "Description :" / "References :" labels of each model row.
+   A <span> rather than <strong>, because "ul.models-list li strong" is already
+   used for the model name (big, blue and display:block) and would swallow them. */
+.param-label {
+    font-weight: 700;
+    color: #333;
+}
+
+.param-name {
+    font-weight: 500;
+}
+.param-unit {
+    color: #888;
+    font-style: italic;
+}
+
+
+/* .search-button {
+    padding: 10px 16px;
+    font-size: 16px;
+    background-color: #212b32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #374955;
+} */
+
+
+/* ---- search bar, shared by every search of the site ----
+   glossary.php and models_available.php use the same markup and the same
+   behaviour (assets/js/site_search.js), so they look and work alike: one field
+   the full width of its box, a magnifier and a clear cross inside it, the result
+   count underneath. */
+
+/* label kept for screen readers only: on screen the placeholder and the magnifier
+   icon already say what the field does */
+.site-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.site-search {
+    margin-bottom: 20px;
+}
+
+/* the magnifier and the clear button sit inside the field, so the input keeps the
+   full width of the page instead of sharing it with buttons */
+.site-search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.site-search-icon {
+    position: absolute;
+    left: 14px;
+    color: #7b868d;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.site-search-input {
+    width: 100%;
+    padding: 10px 40px;
+    background: #fff;
+    border: 2px solid #212b32;
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: #212b32;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.site-search-input::placeholder {
+    color: #8b949a;
+}
+
+/* the browser's own clear cross would sit on top of .site-search-clear */
+.site-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.site-search-clear {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: #7b868d;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* an author 'display' wins over the browser's own [hidden] rule, so the button
+   has to hide itself explicitly when the search box is empty */
+.site-search-clear[hidden] {
+    display: none;
+}
+
+.site-search-clear:hover,
+.site-search-clear:focus {
+    background-color: #eef1f3;
+    color: #212b32;
+}
+
+.site-search-count {
+    margin: 8px 0 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* the part of a term that matched what was typed */
+.site-search-hit {
+    background-color: #ffe9a8;
+    border-radius: 2px;
+    /* <mark> defaults to black text: the term keeps its own colour instead */
+    color: inherit;
+}
+
+.site-no-results {
+    padding: 15px;
+    background-color: #f4f6f7;
+    border: 1px solid #e1e5e8;
+    border-radius: 6px;
+    color: #555;
+    max-width: 600px;
+}
+
+/* ---- glossary : A to Z list panels (glossary.php) ----
+   A row of letter buttons at the top, then one panel per letter: the letter in
+   its own box, and the terms of that letter listed under it. */
+
+.az-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+/* one square per letter; letters without terms stay in place but greyed out,
+   so the alphabet keeps the same shape from one page load to the next */
+.az-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 8px;
+    background: #fff;
+    border: 1px solid #c8cfd4;
+    border-radius: 4px;
+    color: #2980b9;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.az-nav-item:link,
+.az-nav-item:visited {
+    color: #2980b9;
+}
+
+.az-nav-item:hover,
+.az-nav-item:focus {
+    background-color: #2980b9;
+    border-color: #2980b9;
+    color: #fff;
+}
+
+.az-nav-item-empty,
+.az-nav-item-empty:link,
+.az-nav-item-empty:visited,
+.az-nav-item-empty:hover,
+.az-nav-item-empty:focus {
+    background: #f4f6f7;
+    border-color: #e1e5e8;
+    color: #b6bcc1;
+    cursor: default;
+}
+
+.az-panel {
+    margin-bottom: 32px;
+    /* the site header is fixed and 90px high, so a jump to #az-A has to stop
+       short of it, otherwise the letter lands under the navbar */
+    scroll-margin-top: 110px;
+}
+
+/* the letter itself, in the bordered box of the A-to-Z pattern */
+.az-panel-heading {
+    margin: 0 0 16px;
+    padding: 14px 22px;
+    background: #fff;
+    border: 1px solid #d3d8dc;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    color: #212b32;
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+.az-entries {
+    margin: 0;
+    padding: 0 4px;
+}
+
+.az-entry {
+    margin-bottom: 18px;
+}
+
+.az-entries .az-entry:last-child {
+    margin-bottom: 0;
+}
+
+.az-term {
+    margin-top: 0;
+    color: #2980b9;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.az-definition {
+    margin: 4px 0 0;
+    color: #444;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* "Read more" reveals the rest of the definition (the ReadMore column of the
+   glossary table) in place, right after the text it continues */
+.az-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    padding: 2px 10px;
+    background-color: #2980b9;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.az-more-btn:hover,
+.az-more-btn:focus {
+    background-color: #212b32;
+}
+
+.az-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    color: #2980b9;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.az-back-to-top:hover {
+    text-decoration: underline;
+}
+
+.message {
+    padding: 15px;
+    background-color: #dff0d8;
+    color: #3c763d;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    max-width: 600px;
+}
+.error {
+    background-color: #f2dede;
+    color: #a94442;
+}
+
+/*footer*/ 
+
+.site-footer {
+    background-color: #212b32;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 14px;
+    border-top: 3px solid #444;
+    /* Locked to the bottom of the viewport on every page, always visible.
+       A matching padding-bottom is added to <body> in scroll_buttons.js so
+       the fixed footer never hides the last bit of content. */
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    width: 100%;
+    position: relative;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-logos a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.footer-logos img {
+    height: 32px;
+    width: auto;
+    background: #ffffff;
+    padding: 3px 4px;
+    border-radius: 3px;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.footer-logos a:hover img {
+    opacity: 1;
+}
+
+.footer-copyright {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.footer-copyright span {
+    color: #ddd;
+    font-size: 16px;
+}
+
+/* email link, mirrors .footer-copyright but pinned to the left of the footer */
+.footer-email {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.footer-email a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-email a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+.model-card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+  
+/* endpoint description links (endpoint.php) */
+.endpoint-links {
+    margin: 1rem 0 1.5rem;
+}
+
+.endpoint-links strong {
+    display: block;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 0.6rem;
+}
+
+.endpoint-links ul {
+    list-style: disc;
+    padding-left: 1.6rem;
+    margin: 0;
+}
+
+.endpoint-links li {
+    margin-bottom: 0.5rem;
+}
+
+.endpoint-links a {
+    font-size: 1.25rem;
+    color: #2980b9;
+}
+
+.endpoint-links a:hover {
+    text-decoration: underline;
+}
+
+/* section headings on combined pages (e.g. Endpoints and Models Description) */
+.section-heading {
+    color: #2c3e50;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Floating scroll-to-top / scroll-to-bottom buttons */
+.scroll-buttons {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+}
+
+.scroll-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background-color: #212b32;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.scroll-btn:hover {
+    background-color: #2980b9;
+}
+
+/* ---- model descriptions : short text + "More details" button (models_available.php) ---- */
+.model-short-desc {
+    color: #555;
+}
+
+.more-details-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    padding: 3px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    background-color: #2980b9;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+/* the global "a:visited" rule at the top of this file is more specific than a plain
+   class selector, so it repainted the label blue-on-blue once the link had been
+   visited; :link/:visited here put the white back for both states */
+.more-details-btn:link,
+.more-details-btn:visited {
+    color: #fff;
+}
+
+.more-details-btn:hover,
+.more-details-btn:focus {
+    background-color: #212b32;
+    color: #fff;
+}
+
+/* ---- shared page container ----
+   Every content page wraps its <main> in this class so the white boxes line up at
+   the same left/right edge from one page to the next. Not used by design3.php,
+   whose filter bar is deliberately full width. */
+.page-main {
+    /* <body> is a column flex container, and the "margin: 0 auto" that centres this
+       column also makes a flex item fall back to its shrink-to-fit width. Without the
+       explicit width the two pages ended up different widths (1250px here, 866px on
+       the description page) from this very same rule; width + border-box pins both. */
+    width: 100%;
+    max-width: 1250px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    /* the site header is position:fixed and 90px high, so the page content has to
+       start below it, otherwise the back link and the title stay hidden under it */
+    padding: 110px 20px 20px;
+}
+
+/* ---- full description page (model_description.php) ---- */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2980b9;
+    text-decoration: none;
+    font-size: 14px;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.model-description-main h1 {
+    color: #2980b9;
+    margin: 14px 0 24px;
+}
+
+/* text on the left, parameters / reference / navigation on the right */
+.model-desc-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* the white box used everywhere: the description text and its sidebar cards on
+   model_description.php, and each section of models_available.php */
+.model-desc-body,
+.model-desc-card,
+.content-panel {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+}
+
+.model-desc-body {
+    flex: 1 1 560px;
+    min-width: 0;
+    padding: 24px 28px;
+    color: #333;
+    line-height: 1.65;
+}
+.model-desc-body h2 {
+    color: #2c3e50;
+    font-size: 1.15rem;
+    margin: 26px 0 10px;
+}
+.model-desc-body h2:first-child,
+.model-desc-body h3:first-child,
+.model-desc-body p:first-child {
+    margin-top: 0;
+}
+.model-desc-body h3 {
+    color: #2980b9;
+    font-size: 1rem;
+    margin: 22px 0 8px;
+}
+.model-desc-body p {
+    margin: 0 0 14px;
+}
+.model-desc-body ul,
+.model-desc-body ol {
+    margin: 0 0 14px;
+    padding-left: 1.4rem;
+}
+.model-desc-body li {
+    margin-bottom: 6px;
+}
+/* the bold word opening each bullet is the variable being defined: bold + italic */
+.model-desc-body li strong {
+    font-style: italic;
+}
+.model-desc-body a {
+    color: #2980b9;
+}
+.model-desc-body img,
+.model-desc-body table {
+    max-width: 100%;
+}
+/* wrap a formula in <div class="formula">...</div> inside the long description */
+.model-desc-body .formula {
+    background: #f5f8fa;
+    border-left: 3px solid #2980b9;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 1.05rem;
+    overflow-x: auto;      /* long equations scroll instead of breaking the layout */
+    overflow-y: hidden;
+    text-align: center;
+}
+
+/* MathJax equations sit alone on their line, centred in the blue-bar block */
+.model-desc-body .formula mjx-container[display="true"] {
+    margin: 0;
+}
+
+.model-desc-side {
+    flex: 0 1 320px;
+    min-width: 260px;
+}
+
+.model-desc-card {
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    color: #555;
+    word-break: break-word;
+}
+.model-desc-card h2 {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #777;
+}
+.model-desc-card p {
+    margin: 0;
+}
+.model-desc-card a {
+    color: #2980b9;
+}
+
+/* reference list inside the sidebar box */
+.model-desc-refs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.model-desc-refs li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+.model-desc-refs li:last-child {
+    border-bottom: none;
+}
+.model-desc-refs a {
+    color: #2980b9;
+}
+
+.model-desc-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.model-desc-nav li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+.model-desc-nav li:last-child {
+    border-bottom: none;
+}
+.model-desc-nav a {
+    color: #2980b9;
+    text-decoration: none;
+}
+.model-desc-nav a:hover {
+    text-decoration: underline;
+}
+.model-desc-nav-disabled {
+    color: #bbb;
+}
+
+.model-desc-empty {
+    font-style: italic;
+    color: #999;
+}
+
+/* ---- white content boxes of models_available.php ----
+   Each section (links, models list) sits in the same white box as the cards of
+   model_description.php, with its title as the first line inside the box. */
+.content-panel {
+    padding: 20px 28px 24px;
+    margin-bottom: 24px;
+}
+
+.content-panel > .section-heading:first-child {
+    margin-top: 0;
+}
+
+/* ---- intro text at the top of a page (Summary block of models_available.php) ----
+   Same presentation as the ".info-section" cards of the home page
+   (assets/css/style_home.css): white gradient panel, dark bar on the left, and
+   paragraphs at 1rem / 1.6 in #444. */
+.page-intro {
+    position: relative;
+    padding: 2rem 2rem 2rem 2.5rem;
+    /* same gap as between the .content-panel boxes below it */
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #f8fbff, #ffffff);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    border-radius: 6px;
+}
+
+/* the dark vertical bar running down the left edge of the card */
+.page-intro::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 6px;
+    height: calc(100% - 2rem);
+    background-color: #212b32;
+    border-radius: 3px;
+}
+
+/* the title of the card, inside it: same treatment as the .info-section headings
+   of the home page in assets/css/style_home.css, so the dark bar on the left runs
+   up alongside the heading instead of starting below it */
+.page-intro h1 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+    color: #212b32;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.page-intro p {
+    /* same size / leading as the .info-section paragraphs of the home page
+       in assets/css/style_home.css */
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #444;
+    margin: 0 0 1.5rem;
+}
+
+.page-intro p:last-child {
+    margin-bottom: 0;
+}

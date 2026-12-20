@@ -1,0 +1,1019 @@
+/*Dropdown Button*/
+.no-uppercase {
+    text-transform: none;
+  }
+
+.filterbar {
+    overflow: hidden;
+    background-color: #387a99;
+}
+  
+.filterdown  {
+    float: left;
+    overflow: hidden;
+}
+
+/* view-switch button pushed to the right end of the filter bar */
+.filterdown-right {
+    float: right;
+}
+  
+.filterdown .filterbtn {
+    font-size: 16px;  
+    border: none;
+    outline: none;
+    color: white;
+    padding: 25px 16px;
+    background-color: inherit;
+    font-family: inherit;
+    margin: 0;
+}
+  
+.filterbar a:hover, .filterdown:hover .filterbtn {
+    background-color: #2980b9;
+}
+  
+.typeorgan {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+  
+.typemodel{
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.nameorgan{
+    max-height: 300px; /* ou 200px selon ton design */
+    overflow-y: auto;
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000 ;
+}
+
+.nametumor{
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000 ;
+}
+
+.nameseverity{
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000 ;
+}
+
+.nameendpoint{
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000 ;
+}
+
+.typeorgan .radio {
+    float: none;
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+.typeorgan input[type="radio"]:checked + label {
+    color: #0056b3;
+} 
+
+.typeorgan input[type="radio"] {
+    accent-color: #0056b3;
+}
+
+.filterdown:hover .typeorgan {
+    display: block;
+}
+
+
+.filterdown:hover .typemodel {
+    display: block;
+}
+  
+.typemodel .checkbox {
+    float: none;
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.typemodel input[type="checkbox"]:checked + label {
+    color: #0056b3;
+} 
+
+.typemodel input[type="checkbox"] {
+    accent-color: #0056b3;
+}
+
+
+
+
+
+
+.nameorgan .checkbox {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nameorgan input[type="checkbox"]:checked + label {
+  color: #0056b3;
+} 
+
+.nameorgan input[type="checkbox"] {
+  accent-color: #0056b3;
+}
+
+.nametumor .checkbox {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nametumor input[type="checkbox"]:checked + label {
+  color: #0056b3;
+}
+
+.nametumor input[type="checkbox"] {
+  accent-color: #0056b3;
+}
+
+.nameseverity .checkbox {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nameseverity input[type="checkbox"]:checked + label {
+  color: #0056b3;
+}
+
+.nameseverity input[type="checkbox"] {
+  accent-color: #0056b3;
+}
+
+.nameendpoint .checkbox {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nameendpoint input[type="checkbox"]:checked + label {
+  color: #0056b3;
+}
+
+.nameendpoint input[type="checkbox"] {
+  accent-color: #0056b3;
+}
+
+.filterdown:hover .typeorgan {
+    display: block;
+}
+
+.filterdown:hover .typemodel {
+    display: block;
+}
+
+.filterdown:hover .nameorgan {
+  display: block;
+}
+
+.filterdown:hover .nametumor {
+  display: block;
+}
+
+.filterdown:hover .nameseverity {
+  display: block;
+}
+
+.filterdown:hover .nameendpoint {
+  display: block;
+}
+
+.namemodality{
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000 ;
+}
+
+.namemodality .checkbox {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.namemodality input[type="checkbox"]:checked + label {
+  color: #0056b3;
+}
+
+.namemodality input[type="checkbox"] {
+  accent-color: #0056b3;
+}
+
+.filterdown:hover .namemodality {
+  display: block;
+}
+
+.nameauthor{
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000 ;
+}
+
+.nameauthor .checkbox {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.nameauthor input[type="checkbox"]:checked + label {
+  color: #0056b3;
+}
+
+.nameauthor input[type="checkbox"] {
+  accent-color: #0056b3;
+}
+
+.filterdown:hover .nameauthor {
+  display: block;
+}
+
+/* active filters bar : one chip per active filter + clear all button */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    min-height: 24px;
+}
+
+.active-filters-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1 1 auto;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #eaf2f6;
+    color: #1f5468;
+    border: 1px solid #387a99;
+    border-radius: 16px;
+    padding: 4px 6px 4px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.filter-chip-label {
+    white-space: nowrap;
+}
+
+.filter-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 50%;
+    background-color: #387a99;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.filter-chip-remove:hover {
+    background-color: #2980b9;
+}
+
+.select-all-filters {
+    border: 1px solid #387a99;
+    background-color: #ffffff;
+    color: #387a99;
+    border-radius: 16px;
+    padding: 5px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.select-all-filters:hover {
+    background-color: #387a99;
+    color: #ffffff;
+}
+
+.clear-all-filters {
+    border: 1px solid #c0392b;
+    background-color: #ffffff;
+    color: #c0392b;
+    border-radius: 16px;
+    padding: 5px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.clear-all-filters:hover {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin: 20px auto;
+    padding-bottom: 1rem;
+    max-width: none;
+  }
+
+  .hint-box {
+    margin-top:10px;
+    padding: 8px 12px;
+    border-left: 3px solid #2980b9; 
+    background-color: #f5f8fa;
+    color:gray;
+    font-size: 1em;
+    font-style:italic
+    }
+
+
+#comparativeButton, #exportSelectedBtn {
+    padding: 10px 16px;
+    font-size: 16px;
+    background-color: #212b32;
+    color: white;
+    border: none;
+    border-radius: 8px; /* un peu plus arrondi pour le côté friendly */
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#comparativeButton:hover, #exportSelectedBtn:hover {
+    background-color: #2980b9;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+#exportSelectedBtn {
+    margin-left: 8px;
+    background-color: #1d7a4d; /* green to set the export apart from Visualize */
+}
+
+#exportSelectedBtn:hover {
+    background-color: #25995f;
+}
+
+
+/* .query {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+} */
+
+
+/* "Show confidence intervals" toggle above the comparison plot */
+.plot-controls {
+    margin-bottom: 1rem;
+}
+
+.ci-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ci-toggle:hover {
+    background-color: #e0e0e0;
+}
+
+.ci-toggle input {
+    cursor: pointer;
+    margin: 0;
+}
+
+
+.query {
+    width: 100%; 
+    table-layout: auto;
+    border-collapse: collapse;
+  }
+
+/* Fixe le header (barre du haut) pour qu'il reste visible */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #212b32; /* même couleur que ta navbar */
+ } 
+  
+footer.site-footer {
+    /* Locked to the viewport bottom on every page, matching the global rule
+       in style.css. (Was position:sticky, which only pinned to the bottom
+       while the body was tall enough to scroll.) */
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+}
+
+.query th,
+.query td {
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+/* compact the parameter list inside the result rows so each row stays slim */
+.query .param-group {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.query .param-group li {
+    line-height: 1.35;
+}
+
+.h2 {
+    color: #2980b9;
+    font-family: Arial, sans-serif;
+}
+
+.query th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.query tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.query tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.query tr.selected { 
+    background-color: #7dcbff;
+
+}
+
+.query th.selected, 
+.query td.selected { 
+    background-color: #7dcbff;
+
+}
+
+#tabs-container{
+    display: none; 
+}
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #ccc;
+  }
+  
+  .tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+    margin-right: 5px;
+  }
+  
+  .tab.active {
+    font-weight: bold;
+    font-family: inherit;
+    color: white ; 
+    background-color: #2980b9;
+    border-bottom: 2px solid #2980b9;
+  }
+  
+  .tab-content {
+    display: none;
+    padding: 15px;
+    background-color: #fafafa;
+    border: 1px solid #ddd;
+  }
+  
+  .tab-content.active {
+    display: block;
+  }
+
+
+  
+.tab-treatment {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-treatment th,
+.tab-treatment td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-treatment th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-treatment tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-treatment tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+ 
+.tab-followup {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-followup th,
+.tab-followup td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-followup th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-followup tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-followup tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+
+.tab-patientgroup {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-patientgroup th,
+.tab-patientgroup td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-patientgroup th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-patientgroup tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-patientgroup tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.tab-prescription {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-prescription th,
+.tab-prescription td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-prescription th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-prescription tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-prescription tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.table-legend {
+    width: 90%;
+    margin: 20px auto;
+    font-size: 0.9em;
+    background-color: #f9f9f9;
+    padding: 12px 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+  
+  .table-legend h4 {
+    margin-top: 0;
+    font-weight: bold;
+  }
+  
+  .table-legend ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0;
+  }
+  
+  .table-legend li {
+    margin-bottom: 4px;
+  }
+  
+
+.tab-tumor {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-tumor th,
+.tab-tumor td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-tumor th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-tumor tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-tumor tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+
+
+.tab-technicalinfo {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-technicalinfo th,
+.tab-technicalinfo td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-technicalinfo th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-technicalinfo tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-technicalinfo tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+
+
+.tab-dosedistribution {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-dosedistribution th,
+.tab-dosedistribution td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-dosedistribution th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-dosedistribution tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-dosedistribution tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.tab-imaging {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-imaging th,
+.tab-imaging td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-imaging th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-imaging tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-imaging tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+
+.tab-references {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-references th,
+.tab-references td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-references th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-referencestr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-referencestr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.tab-quality {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab-quality th,
+.tab-quality td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tab-quality th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+.tab-quality tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tab-quality tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+
+.chart-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 500px;
+    margin: 20px auto;
+    position: relative;
+}
+
+#myChart {
+    width: 100%;
+    height: 100%;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+  }
+  
+  .modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 8px;
+  }
+  
+  .close {
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .abbrev-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 30px;
+  }
+  .abbrev-list p {
+    margin: 5px 0;
+  }
+
+/* inline abbreviation dictionary: dotted term + floating hover tooltip */
+.abbr-term {
+    border-bottom: 1px dotted #2980b9;
+    cursor: help;
+    text-decoration: none;
+    font-style: inherit; /* <abbr> italicises by default in some browsers */
+}
+
+.abbr-term:hover,
+.abbr-term:focus {
+    color: #2980b9;
+    outline: none;
+}
+
+#abbr-tooltip {
+    position: fixed;
+    z-index: 2000;
+    max-width: 260px;
+    padding: 6px 10px;
+    background-color: #212b32;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.4;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+#abbr-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+  
+  

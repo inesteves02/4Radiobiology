@@ -1,0 +1,18 @@
+# DOIs to permanently EXCLUDE from the classification run (never fetch/analyze).
+# For DOIs you WANT to analyze, use include_dois.txt instead.
+#
+# (The reference/ground-truth DOIs that used to live here were moved to
+# include_dois.txt so they get analyzed. These two remain excluded — move them
+# to include_dois.txt if you also want them analyzed.)
+10.1148/radiol.2351040248
+10.1016/j.ijrobp.2009.02.089
+
+# --- excluded: plan-comparison / dosimetric-eval papers (red in 2026-06-04 review) ---
+10.1016/j.meddos.2025.10.004
+10.1002/acm2.70334
+10.21873/anticanres.17852
+10.31661/jbpe.v0i0.2301-1587
+10.1093/rpd/ncaf097
+10.3390/jcm14155291
+10.1016/j.phro.2025.100811
+10.4103/jcrt.jcrt_1015_24

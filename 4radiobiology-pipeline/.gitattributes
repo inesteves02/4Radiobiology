@@ -1,0 +1,5 @@
+# Shell scripts must stay LF so SLURM's sbatch can run them (CRLF → "DOS line
+# breaks" error). Overrides core.autocrlf=true on Windows checkouts.
+*.sh text eol=lf
+download_model.sh text eol=lf
+run_pipeline.sh text eol=lf

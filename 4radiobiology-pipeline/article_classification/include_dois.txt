@@ -1,0 +1,148 @@
+# DOIs to force-INCLUDE in the classification run.
+#
+# Every DOI here is analyzed regardless of its confidence score, the search's
+# year window, whether it was already "seen", or the exclude list. One DOI per
+# line; blank lines and '#' comments are ignored; doi.org URL prefixes are OK.
+#
+# NOTE: the pipeline fetches OPEN-ACCESS full-text XML only. DOIs that are not in
+# PubMed Central (mostly older paywalled papers) will still be listed, resolved
+# to a PMID, and scored, but their full text cannot be fetched via this route —
+# they'll show fulltext_source=none until a paywalled/VPN fetch path exists or
+# you drop their XML into articles/ manually.
+
+10.1016/j.ijrobp.2004.12.009
+10.1016/j.radonc.2005.10.001
+10.1016/j.radonc.2010.04.021
+10.1016/j.radonc.2010.09.025
+10.1016/j.radonc.2005.03.021
+10.1016/S0360-3016(02)02915-2
+10.1016/S0360-3016(02)02846-8
+10.1016/j.ijrobp.2009.04.087
+10.1016/j.ijrobp.2009.03.079
+10.1186/1748-717X-6-61
+10.1016/S0360-3016(01)01717-5
+10.1016/S0360-3016(99)00247-3
+10.1016/j.ijrobp.2004.12.015
+10.1016/S1368-8375(97)00087-0
+10.1016/j.ijrobp.2008.02.059
+10.1016/j.ijrobp.2008.11.020
+10.1016/S0360-3016(00)01553-4
+10.1016/j.ijrobp.2006.09.035
+10.1016/s0360-3016(99)00420-4
+10.1016/S0167-8140(03)00003-3
+10.1016/s0360-3016(98)00196-5
+10.1016/j.ijrobp.2006.06.002
+10.1016/j.ijrobp.2006.06.003
+10.1088/0031-9155/52/7/005
+10.1016/j.radonc.2011.10.022
+10.1080/02841860701864668
+10.1371/journal.pone.0111753
+10.1016/j.ejmp.2017.09.127
+10.1186/s13014-021-01786-6
+10.1186/s13014-018-0961-x
+10.1007/s00066-005-1313-y
+10.1016/j.radonc.2004.08.013
+10.1016/j.ijrobp.2011.03.056
+10.1016/j.radonc.2017.06.020
+10.1016/S0167-8140(00)00166-3
+10.1259/0007-1285-69-825-839
+10.4103/jcrt.jcrt_179_21
+10.3389/fonc.2020.00344
+10.3389/fonc.2022.1084311
+10.1038/s41598-022-12898-8
+10.1016/j.ijrobp.2020.11.020
+10.3390/cancers15245712
+10.3390/cancers13163983
+10.3390/cancers14143422
+10.1016/j.ijrobp.2009.06.091
+10.1053/j.seminoncol.2019.07.006
+10.1038/s41598-020-67499-0
+10.1016/j.ijrobp.2012.03.034
+10.1016/S0360-3016(02)03986-X
+10.1080/09553002.2017.1385872
+10.1016/j.ijrobp.2009.07.1685
+10.1016/j.ijrobp.2004.02.041
+
+# ============================================================
+# Proton/photon NTCP-model papers from protonsNTCPmodels.csv (added 2026-07-29).
+# That sheet lists titles only, so each DOI below was resolved from its title
+# via PubMed esearch + Crossref and checked against the pipeline's own
+# resolve_dois_to_pmids(). DOIs already present above are not repeated.
+# ============================================================
+
+# --- head and neck ---
+10.1002/hed.27469
+10.1016/j.radonc.2025.111169
+10.1016/j.radonc.2011.05.010
+10.1016/j.oraloncology.2025.107224
+10.1016/j.radonc.2025.110871
+10.1016/j.radonc.2021.01.004
+10.1016/j.ijrobp.2021.04.042
+10.1016/j.ijrobp.2022.01.047
+10.14338/20-00092
+10.1016/j.ejmp.2023.103169
+10.1002/14651858.cd014745.pub2
+10.1016/j.ijrobp.2017.09.041
+10.1002/mp.14034
+10.1016/j.radonc.2018.06.036
+
+# --- lung / esophagus ---
+10.1016/j.radonc.2023.109735
+10.1016/j.radonc.2019.09.015
+10.3389/fimmu.2026.1752785
+10.1016/j.radonc.2020.03.003
+10.1016/j.prro.2020.04.005
+
+# --- prostate / rectum / bladder ---
+10.3109/0284186x.2010.509736
+10.1016/j.radonc.2016.04.005
+10.14338/ijpt-21-00042.1
+10.1088/1361-6560/ad48f6
+10.1016/j.radonc.2020.10.025
+10.1016/j.phro.2021.10.004
+
+# --- breast (skin / heart / lung / ribs) ---
+10.1016/j.radonc.2024.110700
+10.1080/0284186x.2017.1299218
+10.1016/j.clon.2021.12.007
+10.1080/0284186x.2019.1591638
+10.1177/15330338241234788
+10.1002/mp.17745
+
+# --- liver ---
+10.1093/jrr/rry018
+10.3390/cancers15184592
+10.1186/s13014-018-1151-6
+10.1016/j.radonc.2019.03.003
+
+# --- pancreas / GI ---
+10.3389/fonc.2020.517061
+10.1186/s13014-020-01592-6
+
+# --- eye ---
+10.1155/2022/3647462
+
+# ------------------------------------------------------------
+# From the same sheet but NOT added — each has no PubMed record, so
+# resolve_dois_to_pmids() cannot turn it into a PMID and the pipeline would
+# only print "unresolved DOI". Listed here so they aren't silently lost;
+# their full text has to be dropped into articles/ by hand.
+#
+#   10.1016/j.ijrobp.2019.06.1648  Comprehensive NTCP-Profiling to Predict
+#       Radiation-Induced Side Effects in HNC (ASTRO meeting abstract only —
+#       no journal version found)
+#   10.1016/j.ijrobp.2024.07.1262  Study on the Focal Boost to the Dominant
+#       Intraprostatic Lesions Using Proton Therapy (ASTRO meeting abstract only)
+#   10.1007/s00761-021-00914-x     Long-term toxicity among head and neck cancer
+#       patients - A systematic review (Der Onkologe; not indexed in PubMed)
+#   10.1101/2025.09.10.25335510    Clinical evidence of variable proton RBE in
+#       locally advanced NSCLC (medRxiv preprint; no journal version yet)
+#
+# Two sheet rows have no DOI at all:
+#   "Patient-Specific Modeling of Dose-Escalated Proton Beam Therapy for Locally
+#       Advanced Pancreatic Cancer" — no matching record in PubMed or Crossref
+#   "Which NTCP models are available to predict the risk of radiation-induced
+#       side effects ... head and neck cancer" — no separate record; appears to be
+#       the review question of Cochrane CD014745.pub2, already included above
+#   https://github.com/tuur/NTCPPPmeasures — R code, not an article
+# ------------------------------------------------------------
