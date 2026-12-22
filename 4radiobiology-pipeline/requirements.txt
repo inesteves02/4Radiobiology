@@ -1,0 +1,39 @@
+# Python packages for the 4Radiobiology pipeline.
+# Needs Python 3.10 or newer; on the GPU machine 3.10 to 3.13 (vLLM 0.18).
+# Install from this folder with:
+#     python -m pip install -r requirements.txt
+#
+# Each range starts at the version tested on 22 December 2026 and stops before
+# the next major version, which may change behaviour. numpy, torch, transformers
+# and timm are left wider, so that pip can choose the versions vLLM 0.18 needs on
+# the GPU machine: numpy below 2.3, torch 2.10 and transformers 4.x.
+
+# Literature search, full text and bibliography (article_classification/, bibliography.py)
+requests>=2.32,<3
+biopython>=1.87,<2
+
+# Article text: PDF text and page images, figure OCR
+PyMuPDF>=1.26,<2
+pillow>=12,<13
+pytesseract>=0.3.13,<1        # optional: figure OCR; also needs the Tesseract program installed
+
+# The language-model server connection and the output workbooks
+httpx>=0.28,<1
+openpyxl>=3.1,<4
+
+# Evaluations (article_data_processing/data_extraction/evaluation/)
+pandas>=2.3,<3
+numpy>=1.26,<3
+pdfplumber>=0.11,<1
+
+# Table detection in PDF pages with Table Transformer (optional, recommended; runs on CPU).
+# transformers also installs huggingface_hub. download_model.sh calls `huggingface-cli`.
+# With vLLM installed, pip picks huggingface_hub 0.x, which has that command; without
+# vLLM it picks 1.x, where the command is called `hf`.
+torch
+transformers
+timm
+
+# Model server, on the Linux GPU machine only. The scripts use vLLM 0.18 flags and
+# request fields. On a machine that only searches or evaluates, you can delete this line.
+vllm>=0.18,<0.19 ; sys_platform == "linux"

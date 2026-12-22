@@ -72,14 +72,14 @@ Stage 1 is automatic; stages 2 and 3 are done by people. After every change, `DB
 
 ## 5. Quick setup
 
-Full step-by-step instructions, with checks and troubleshooting: Word guide, section 7.
+Full step-by-step instructions, with checks: Word guide, section 6. Each project lists its Python packages in a `requirements.txt` file.
 
 ### 5.1 Platform (Windows)
 
 Install XAMPP 8.2 to `C:\xampp`, Python 3.10+ and Git. Start **MySQL** in the XAMPP Control Panel, then from `4radiobiology-platform/`:
 
 ```powershell
-python -m pip install "pandas>=2,<3" sqlalchemy pymysql openpyxl python-dateutil
+python -m pip install -r requirements.txt     # keeps pandas below 3, which the importer needs
 C:\xampp\mysql\bin\mysql.exe -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'root'; FLUSH PRIVILEGES;"
 C:\xampp\mysql\bin\mysql.exe -u root -proot -e "CREATE DATABASE db_4radbl CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 C:\xampp\mysql\bin\mysql.exe -u root -proot db_4radbl -e "source db/schema.sql"
@@ -102,16 +102,14 @@ New-Item -ItemType SymbolicLink -Path C:\xampp\htdocs\4radbl -Target <path>\4Rad
 From `4radiobiology-pipeline/`:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install requests biopython httpx openpyxl pandas numpy pymupdf pdfplumber pytesseract pillow
-python -m pip install torch transformers timm      # table detection in PDFs (recommended)
-python -m pip install vllm                         # GPU machine only; the scripts target vLLM 0.18
+python3 -m venv .venv && source .venv/bin/activate # Python 3.10 to 3.13 (vLLM 0.18)
+python -m pip install -r requirements.txt          # includes vLLM 0.18, on Linux only
 huggingface-cli login                              # the Mistral model is gated: accept its terms first
 bash download_model.sh                             # one-time download (~15 GB); fill in its settings first
 python main_pipeline.py --help                     # check: every module imports
 ```
 
-On a SLURM cluster, `sbatch run_pipeline.sh` starts vLLM, runs the pipeline and stops vLLM. On your own GPU machine, start vLLM yourself on port 8001 (command in the Word guide, 7.3) and run `python main_pipeline.py`.
+On a SLURM cluster, `sbatch run_pipeline.sh` starts vLLM, runs the pipeline and stops vLLM. On your own GPU machine, start vLLM yourself on port 8001 (command in the Word guide, 6.3) and run `python main_pipeline.py`.
 
 ### 5.3 Settings you must fill in
 
@@ -131,7 +129,7 @@ git update-index --skip-worktree scripts/db_config.py web/includes/db.php
 
 ## 6. Workflows
 
-Each workflow is drawn below. The Word guide (section 9) has every step in detail.
+Each workflow is drawn below. The Word guide (section 8) has every step in detail.
 
 ### 6.1 Workflow A: add new literature with the pipeline
 
@@ -233,11 +231,11 @@ To roll back data, restore that backup or re-import the dated copy of `DB.xlsx`.
 | | Pipeline | Platform |
 |---|---|---|
 | Machine | Linux with an NVIDIA GPU of 24 GB or more, or two smaller GPUs (used so far: 2 × A30 on a SLURM cluster); about 20 GB for model weights | Windows PC with XAMPP (**TODO:** no specification recorded) |
-| Software | Python 3.10+, vLLM 0.18, optional Tesseract OCR | XAMPP 8.2 (PHP 8.2, MariaDB 10.4), Python 3.10+ with pandas below 3 |
+| Software | Python 3.10+ (3.10 to 3.13 on the GPU machine), vLLM 0.18, optional Tesseract OCR | XAMPP 8.2 (PHP 8.2, MariaDB 10.4), Python 3.10+ with pandas below 3 |
 | Accounts | NCBI API key and email, Hugging Face (gated model), GPU access (**TODO:** confirm provider), optional Elsevier key | GitHub write access, FCUL VPN, production database and SFTP accounts (from the site owner) |
 | Hardware devices | None: both projects are software only | None |
 
-Python packages are **not pinned**: neither project has a `requirements.txt`. Versions known to work, and why each package is used, are in the Word guide, section 6.
+Python packages are listed, with the version ranges known to work, in [`4radiobiology-pipeline/requirements.txt`](4radiobiology-pipeline/requirements.txt) and [`4radiobiology-platform/requirements.txt`](4radiobiology-platform/requirements.txt). Install them from the project's folder with `python -m pip install -r requirements.txt`. What each package is for is in the project READMEs and the Word guide, section 5.
 
 ## 8. Known issues and gaps
 
@@ -249,22 +247,20 @@ Python packages are **not pinned**: neither project has a `requirements.txt`. Ve
 | The pipeline extracts only 8 model families (not gLKB, Logit, Logit EUD…) | Extend `MODEL_NAME_MAP` and `_VALID_MODELS` |
 | Home page statistics text is static and out of date | Update `web/index.php` |
 | Some treatment-plan fields and 5 reference tables are never filled | **TODO:** decide with the supervisor whether they are needed |
-| No pinned dependencies, no pipeline tests, no CI; pandas 3 breaks the importer | See the suggested next steps in the Word guide, 10.6 |
+| No pipeline tests, no CI; pandas 3 breaks the importer (`requirements.txt` keeps pandas below 3) | See the suggested next steps in the Word guide, 9.2 |
 
-The full list, with technical debt and troubleshooting tables, is in the Word guide, section 10.
+Troubleshooting tables are in the [pipeline README](4radiobiology-pipeline/README.md) and the [platform README](4radiobiology-platform/README.md).
 
 ## 9. Where to find more
 
 | Topic | Where |
 |---|---|
 | Every module and script, outputs, the database, the website | Word guide, section 3 |
-| Features and their status (complete, partial, planned) | Word guide, section 4 |
-| Requirements, dependencies and versions | Word guide, sections 5 and 6 |
-| Full setup and every configuration value | Word guide, section 7 |
-| Integration points and the contracts between the projects | Word guide, section 8 |
-| Troubleshooting, testing, deployment, next steps | Word guide, section 10 |
-| Open questions (**TODO** list) | Word guide, Appendix C |
-| Reference detail per project | [pipeline README](4radiobiology-pipeline/README.md), [platform README](4radiobiology-platform/README.md) |
+| Requirements, dependencies and versions | Word guide, sections 4 and 5; each project's `requirements.txt` |
+| Full setup and every configuration value | Word guide, section 6 |
+| Integration points and the contracts between the projects | Word guide, section 7 |
+| Deployment and next steps | Word guide, section 9 |
+| Reference detail and troubleshooting per project | [pipeline README](4radiobiology-pipeline/README.md), [platform README](4radiobiology-platform/README.md) |
 | Diagram sources and how to re-render them | [`docs/images/README.md`](docs/images/README.md) |
 
 > **Note:** The Word guide is the full reference. When something changes, update it first, then this summary if it is affected.

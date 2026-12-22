@@ -63,6 +63,7 @@ Author, title, journal, year and DOI are resolved from each article's PMID, neve
 | `main_pipeline.py` | Runs everything: search and download, text preparation, extraction, bibliography, import-ready workbook, evaluations. |
 | `run_pipeline.sh` | SLURM job: starts vLLM on two GPUs, waits until it answers, runs the pipeline, stops vLLM. |
 | `download_model.sh` | One-time download of the Mistral-7B and Table Transformer weights (for a cluster login node). |
+| `requirements.txt` | The Python packages, with the version ranges known to work ([5.1](#51-python-environment)). |
 | `article_classification/article_classification.py` | PubMed query, scoring, full-text download, and a retry for missing full text. |
 | `article_classification/include_dois.txt` | DOIs to force in, one per line. |
 | `article_classification/exclude_dois.txt` | DOIs to keep out, one per line. |
@@ -159,11 +160,10 @@ git clone <repository-url>
 cd <repository-folder>/4radiobiology-pipeline     # every command in this README runs from here
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
-python -m pip install requests biopython httpx openpyxl pandas numpy \
-    pymupdf pdfplumber pytesseract pillow
-python -m pip install torch transformers timm     # table detection in PDFs (recommended)
-python -m pip install vllm                        # GPU machine only
+python -m pip install -r requirements.txt       # vllm is installed on Linux only
 ```
+
+[`requirements.txt`](requirements.txt) lists every package with the range of versions known to work. On the GPU machine, use Python 3.10 to 3.13: vLLM 0.18 does not support 3.14. `vllm` is installed on Linux only. On a Linux machine that will not run the model server, you can delete that line before installing.
 
 What each package is for:
 
@@ -171,10 +171,11 @@ What each package is for:
 |---|---|
 | `requests`, `biopython` | PubMed and full-text download |
 | `httpx` | Talking to the model server |
-| `openpyxl`, `pandas` | Spreadsheets and evaluation |
+| `openpyxl`, `pandas`, `numpy` | Spreadsheets and evaluation |
 | `pymupdf`, `pdfplumber` | PDF text |
 | `pytesseract`, `pillow` | Figure OCR |
 | `torch`, `transformers`, `timm` | Table Transformer, which finds tables in PDFs |
+| `vllm` | The model server (GPU machine only) |
 
 Install the **Tesseract OCR program** too: `sudo apt install tesseract-ocr` on Ubuntu/Debian, or the Windows installer from the Tesseract project. Without it the pipeline still runs, but skips figure OCR and prints a warning.
 
@@ -423,7 +424,7 @@ curl http://localhost:8001/v1/models                       # is the model server
 |---|---|
 | NCBI errors or warnings about a missing email | `EMAIL` is empty in one of the files in [section 4](#4-configuration-values-you-must-fill-in). |
 | `ERROR: HF_CACHE_DIR is empty` | Fill in the settings block at the top of `run_pipeline.sh` / `download_model.sh`. |
-| `Classification module unavailable (missing Bio.Entrez/requests)` | Install `biopython` and `requests` ([5.1](#51-python-environment)). |
+| `Classification module unavailable (missing Bio.Entrez/requests)` | Install the packages: `python -m pip install -r requirements.txt` ([5.1](#51-python-environment)). |
 | `Classification step failed: …` and the run continues | No internet, or a PubMed error. The run processes what is already in `articles/`. Run the search on its own ([6.3](#63-run-it)). |
 | `401` when downloading the model | Log in to Hugging Face, and accept the model's terms on its page. |
 | `huggingface-cli: command not found` | Newer `huggingface_hub` versions call it `hf` (`hf auth login`, `hf download`). |

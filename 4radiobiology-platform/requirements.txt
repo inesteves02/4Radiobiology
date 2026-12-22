@@ -1,0 +1,11 @@
+# Python packages for the 4Radiobiology platform scripts (scripts/*.py).
+# Needs Python 3.10 or newer. Install from this folder with:
+#     python -m pip install -r requirements.txt
+#
+# Each range starts at the version tested on 22 December 2026 and stops before
+# the next major version, which may change behaviour.
+
+pandas>=2.3,<3        # reads data/DB.xlsx; bddDistance.py uses DataFrame.applymap, which pandas 3 removed
+openpyxl>=3.1,<4      # the engine pandas uses to read .xlsx files
+SQLAlchemy>=2.0,<3    # database connection and the single import transaction
+PyMySQL>=1.2,<2       # MySQL/MariaDB driver behind SQLAlchemy; dump_schema.py also uses it directly

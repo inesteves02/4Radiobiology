@@ -92,6 +92,7 @@ Endpoints, structures, tumour types and model names are **not** typed into the w
 | `scripts/test_transforms.py` | Unit tests of the importer's data cleaning. Needs no database. |
 | `scripts/db_config.py` | Local and production connection settings, and the `--local` / `--prod` switch. |
 | `scripts/dump_schema.py` | Re-reads `db/schema.sql` from production (read-only). Rarely needed. |
+| `requirements.txt` | The Python packages of the scripts, with the version ranges known to work ([5.1](#51-get-the-code-and-the-python-packages)). |
 
 Some script messages and comments are in Portuguese or French.
 
@@ -159,10 +160,10 @@ You do this once per computer. It gives you a private copy of the site and datab
 cd <your-projects-folder>
 git clone <repository-url>
 cd <repository-folder>\4radiobiology-platform     # every command in this README runs from here
-python -m pip install "pandas>=2,<3" sqlalchemy pymysql openpyxl python-dateutil
+python -m pip install -r requirements.txt
 ```
 
-pandas must stay **below version 3**, because `bddDistance.py` uses `DataFrame.applymap`, which pandas 3 removed. Versions known to work: pandas 2.3.3, SQLAlchemy 2.0, PyMySQL 1.2, openpyxl 3.1.
+[`requirements.txt`](requirements.txt) lists the four packages (pandas, openpyxl, SQLAlchemy, PyMySQL) with the range of versions known to work. It keeps pandas **below version 3**, because `bddDistance.py` uses `DataFrame.applymap`, which pandas 3 removed.
 
 ### 5.2 Create the local database
 
@@ -501,7 +502,7 @@ After `dump_schema.py`, reload `db/schema.sql` and `db/to_utf8mb4.sql` locally (
 | Production connection times out | VPN not connected. |
 | `ERROR 1366 Incorrect string value` or `1267 Illegal mix of collations` | Tables are still `latin1`. Run `db/to_utf8mb4.sql` (5.2 step 4; for production see 9.1). |
 | `Unknown collation: 'utf8mb4_uca1400_ai_ci'` when loading `schema.sql` | The schema came from a newer server. Replace every `utf8mb4_uca1400_ai_ci` with `utf8mb4_general_ci` in `db/schema.sql` and load it again. |
-| `AttributeError: 'DataFrame' object has no attribute 'applymap'` | pandas 3 is installed: `python -m pip install "pandas>=2,<3"`. |
+| `AttributeError: 'DataFrame' object has no attribute 'applymap'` | pandas 3 is installed. Run `python -m pip install -r requirements.txt`, which brings pandas back below 3. |
 | `ModuleNotFoundError: No module named …` | Install the packages in [5.1](#51-get-the-code-and-the-python-packages). |
 | Values land in the wrong fields on the site | A column was inserted, deleted or moved in `DB.xlsx`, or `DataToBeImported` is not the first sheet. Compare the header row with `DB_before_<date>.xlsx`. |
 | The same option appears twice in a filter | Two spellings of one value in `DB.xlsx`. Make them identical and re-import. |
